@@ -69,7 +69,7 @@ def fetch_event(event_date, as_of):
         'eventDate': event_date, 'baselineDate': baseline_day.isoformat(), 'baselineClose': base,
         'changes': changes, 'windowEnd': window_end.isoformat(),
         'windowComplete': day + dt.timedelta(days=30) < as_of,
-        'lowStatus': 'complete' if lowest else 'missing',
+        'lowStatus': 'pending' if day >= as_of else ('complete' if lowest else 'missing'),
         'lowDate': lowest['date'] if lowest else None,
         'low': lowest['low'] if lowest else None,
         # Zero means the price never fell below the baseline, not missing data.

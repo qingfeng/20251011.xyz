@@ -1,10 +1,44 @@
 // Generated from data/exchange-incidents.json by scripts/update_btc_history.py
 window.EXCHANGE_INCIDENTS = {
   "schemaVersion": 1,
-  "asOf": "2026-10-30",
-  "coverage": "2014–2026 年全球中心化交易所及交易平台关联收益产品的重大公开事件，并增补已核实的硬件钱包安全事件；钱包部分目前收录 Ledger／CryptoBilis 2026 年事件。优先收录千万美元级安全事件、破产、长期停提，以及有代表性的交易异常。非全球全部事故登记。",
+  "asOf": "2026-12-03",
+  "coverage": "2014–2026 年全球中心化交易所及交易平台关联收益产品的重大公开事件，并增补已核实的硬件钱包安全事件；钱包部分目前收录 Ledger／CryptoBilis 2026 年事件。优先收录千万美元级安全事件、破产、长期停提，以及有代表性的交易异常。非全球全部事故登记。 另收录有公开来源的大规模市场清算事件，并逐条标注统计窗口。",
   "exclusions": "不含独立 DeFi 协议、跨链桥、一般非托管软件钱包、纯借贷机构及一般监管罚款；同一平台的不同事件分别列示。硬件钱包记录按实际机制标记，不代表该品牌所有设备均受影响。",
   "events": [
+    {
+      "id": "cryptography-scare-2026",
+      "date": "2026-12-03",
+      "dateLabel": "2026-12-03 · 行情进行中",
+      "name": "12·3 密码学安全担忧引发清算潮",
+      "region": "全球市场",
+      "market": "全球加密衍生品市场",
+      "type": "liquidation",
+      "metric": "> $10 亿（4 小时多单）",
+      "scope": "4 小时多单清算名义价值下限 · 截至 2026-12-03 11:06 UTC 的报道",
+      "rankUsd": 1000000000,
+      "paragraphs": [
+        "12 月 3 日，市场对 AI 密码学进展及加密系统升级的担忧升温，加密资产出现大幅波动。Cinco Días 于当日 11:06 UTC 的报道援引 CoinGlass，称此前 4 小时加密资产多单清算超过 10 亿美元。本条按报道时点的下限入榜，统计窗口为 4 小时，行情仍在发展。",
+        "美国国家网络总监办公室、NSA 和 CISA 于 12 月 2 日联合声明，称近期 AI 发现影响部分现用密码技术，同时评估尚未形成即时、广泛的威胁，并要求加快升级。声明未公开足以确认 RSA 或比特币椭圆曲线签名已被实际破解的技术证据。",
+        "英国 NCSC 于 12 月 1 日评估 Anthropic 的格密码研究，表示相关理论量子攻击所需资源极大，已部署的 ML-KEM 和 ML-DSA 标准仍然安全。理论算法、未来量子计算能力与现实中的密钥破解须按各自证据判断。",
+        "24 小时清算约 18 亿美元的说法尚未取得带对应统计时点的可靠来源。本条保留已核实的 4 小时多单口径；不同滚动窗口不相加。同期清算也不能全部归因于单一消息。"
+      ],
+      "sources": [
+        {
+          "label": "Cinco Días · 2026-12-03 11:06 UTC · 援引 CoinGlass",
+          "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-03/el-bitcoin-cae-a-minimos-de-dos-anos-por-el-temor-a-que-la-ia-amenace-la-seguridad-del-encriptado-de-internet.html"
+        },
+        {
+          "label": "美国 ONCD／NSA／CISA · 2026-12-02 联合声明",
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf"
+        },
+        {
+          "label": "英国 NCSC · 2026-12-01 研究评估",
+          "url": "https://www.ncsc.gov.uk/sites/default/files/2026-12/NCSC-statement-on-recent-post-quantum-cryptography-research_0.pdf"
+        }
+      ],
+      "btcDate": "2026-12-03",
+      "verifiedAt": "2026-12-03"
+    },
     {
       "id": "binance-2026",
       "date": "2026-10-29",
