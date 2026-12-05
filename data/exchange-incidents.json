@@ -1,27 +1,40 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-05",
   "coverage": "2014–2026 年全球中心化交易所及交易平台关联收益产品的重大公开事件，并增补已核实的硬件钱包安全事件；钱包部分目前收录 Ledger／CryptoBilis 2026 年事件。优先收录千万美元级安全事件、破产、长期停提，以及有代表性的交易异常。非全球全部事故登记。 另收录有公开来源的大规模市场清算事件，并逐条标注统计窗口。",
   "exclusions": "不含独立 DeFi 协议、跨链桥、一般非托管软件钱包、纯借贷机构及一般监管罚款；同一平台的不同事件分别列示。硬件钱包记录按实际机制标记，不代表该品牌所有设备均受影响。",
   "events": [
     {
       "id": "cryptography-scare-2026",
       "date": "2026-12-03",
-      "dateLabel": "2026-12-03 · 行情进行中",
+      "dateLabel": "2026-12-03–05 · 持续清算",
       "name": "12·3 密码学安全担忧引发清算潮",
       "region": "全球市场",
       "market": "全球加密衍生品市场",
       "type": "liquidation",
-      "metric": "> $10 亿（4 小时多单）",
-      "scope": "4 小时多单清算名义价值下限 · 截至 2026-12-03 11:06 UTC 的报道",
-      "rankUsd": 1000000000,
+      "metric": "≈ $36.2 亿（24 小时）",
+      "scope": "全市场衍生品 24 小时清算名义价值 · 2026-12-04 23:30 UTC 后快照",
+      "rankUsd": 3620000000,
       "paragraphs": [
-        "12 月 3 日，市场对 AI 密码学进展及加密系统升级的担忧升温，加密资产出现大幅波动。Cinco Días 于当日 11:06 UTC 的报道援引 CoinGlass，称此前 4 小时加密资产多单清算超过 10 亿美元。本条按报道时点的下限入榜，统计窗口为 4 小时，行情仍在发展。",
+        "12 月 3 日起，密码学安全担忧与市场去杠杆共振。Bitcoin.com 于 12 月 4 日 18:54 EST（23:54 UTC）报道，援引当日 18:30 EST（23:30 UTC）后采集的 CoinGlass 快照：过去 24 小时全市场衍生品清算约 36.2 亿美元，其中多单约 31.5 亿美元。金额榜采用这一次带时点的 24 小时快照。",
         "美国国家网络总监办公室、NSA 和 CISA 于 12 月 2 日联合声明，称近期 AI 发现影响部分现用密码技术，同时评估尚未形成即时、广泛的威胁，并要求加快升级。声明未公开足以确认 RSA 或比特币椭圆曲线签名已被实际破解的技术证据。",
         "英国 NCSC 于 12 月 1 日评估 Anthropic 的格密码研究，表示相关理论量子攻击所需资源极大，已部署的 ML-KEM 和 ML-DSA 标准仍然安全。理论算法、未来量子计算能力与现实中的密钥破解须按各自证据判断。",
-        "24 小时清算约 18 亿美元的说法尚未取得带对应统计时点的可靠来源。本条保留已核实的 4 小时多单口径；不同滚动窗口不相加。同期清算也不能全部归因于单一消息。"
+        "已报道快照从 12 月 3 日的 4 小时多单超 10 亿美元，更新至截至 12 月 4 日 02:00 UTC 的 24 小时全市场 28.1 亿美元（Aju Press 援引 CoinGlass），再至当日 23:30 UTC 后的 36.2 亿美元。各滚动窗口存在重叠，按各自时点保留。后续下跌还伴随美国就业数据转弱及 ETF 资金流出，事件延续期间的行情由多项因素共同影响。",
+        "Coinbase BTC/USD 已收盘 UTC 日线显示，12 月 2 日基准收盘 58,856.59 美元，12 月 3 日收盘 52,752.73 美元，较基准下跌 10.37%；12 月 4 日收盘 45,442.63 美元，较同一基准下跌 22.79%。12 月 3–4 日最低成交价为 41,679 美元，较基准最深下探 29.19%。7 天与 30 天窗口尚未到期。"
       ],
       "sources": [
+        {
+          "label": "Bitcoin.com · 2026-12-04 23:54 UTC · CoinGlass 24H 快照",
+          "url": "https://news.bitcoin.com/market-updates/bitcoin-price-sinks-to-41666-as-3-62b-in-liquidations-shake-markets/"
+        },
+        {
+          "label": "Aju Press · 截至 2026-12-04 02:00 UTC 的 24H 快照",
+          "url": "https://www.ajupress.com/view/20261204123232382"
+        },
+        {
+          "label": "Coinbase BTC/USD · 2026-12-02 至 04 UTC 原始日线",
+          "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start=2026-12-02T00%3A00%3A00Z&end=2026-12-05T00%3A00%3A00Z"
+        },
         {
           "label": "Cinco Días · 2026-12-03 11:06 UTC · 援引 CoinGlass",
           "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-03/el-bitcoin-cae-a-minimos-de-dos-anos-por-el-temor-a-que-la-ia-amenace-la-seguridad-del-encriptado-de-internet.html"
@@ -36,7 +49,7 @@
         }
       ],
       "btcDate": "2026-12-03",
-      "verifiedAt": "2026-12-03"
+      "verifiedAt": "2026-12-05"
     },
     {
       "id": "binance-2026",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-05",
   "product": "Coinbase BTC-USD",
   "timezone": "UTC",
   "sourceDocs": "https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles",
@@ -23516,9 +23516,9 @@
       "changes": {
         "0": {
           "date": "2026-12-03",
-          "status": "pending",
-          "close": null,
-          "pct": null
+          "status": "complete",
+          "close": 52752.73,
+          "pct": -10.370733336742743
         },
         "7": {
           "date": "2026-12-10",
@@ -23533,13 +23533,13 @@
           "pct": null
         }
       },
-      "windowEnd": "2026-12-02",
+      "windowEnd": "2026-12-04",
       "windowComplete": false,
-      "lowStatus": "pending",
-      "lowDate": null,
-      "low": null,
-      "dipPct": null,
-      "sourceUrl": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start=2026-12-02T00%3A00%3A00Z&end=2026-12-03T00%3A00%3A00Z",
+      "lowStatus": "complete",
+      "lowDate": "2026-12-04",
+      "low": 41679,
+      "dipPct": -29.185499873506092,
+      "sourceUrl": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start=2026-12-02T00%3A00%3A00Z&end=2026-12-05T00%3A00%3A00Z",
       "candles": [
         {
           "date": "2026-12-02",
@@ -23548,6 +23548,22 @@
           "open": 59627.3,
           "close": 58856.59,
           "volume": 9810.62593133
+        },
+        {
+          "date": "2026-12-03",
+          "low": 50730.05,
+          "high": 59565.32,
+          "open": 58857.37,
+          "close": 52752.73,
+          "volume": 74332.14535962
+        },
+        {
+          "date": "2026-12-04",
+          "low": 41679,
+          "high": 53527.59,
+          "open": 52753.08,
+          "close": 45442.63,
+          "volume": 68675.0733401
         }
       ]
     }

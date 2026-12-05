@@ -273,7 +273,7 @@ footer .note{font-family:var(--serif);font-size:13.5px;color:var(--dim)}
     </div>
   </section>
 
-  <a class="news-link" href="#cryptography-scare-2026"><span>最新收录 · 2026-12-03 · 行情进行中</span>密码学安全担忧引发清算潮：已报道 4 小时多单清算超 10 亿美元。查看统计时点与核实来源 ↗</a>
+  <a class="news-link" href="#cryptography-scare-2026"><span>事件更新 · 2026-12-05 · 持续清算</span>12·3 清算潮扩大：已报道 24 小时爆仓约 36.2 亿美元，BTC 较事件前收盘最深下探 29.19%。查看时点与来源 ↗</a>
 
   <!-- timeline -->
   <section class="section">
@@ -302,7 +302,7 @@ footer .note{font-family:var(--serif);font-size:13.5px;color:var(--dim)}
   <section class="section">
     <div class="sec-head reveal"><span class="no">02</span><h2>加密重大风险事件金额榜</h2><span class="line"></span></div>
     <p class="reveal" style="margin:-32px 0 44px;color:var(--muted);font-size:14px;max-width:780px">按已收录事件公开报道的美元金额从高到低排列，现含全球交易所、硬件钱包风险档案与历史爆仓记录，市场清算逐条标注统计窗口。每条标注金额口径；受影响资产、被盗资产与 24 小时爆仓名义价值不等同，不计算合计，也不代表最终净损失排名。同一 FTX 破产事件已将原市场清算条目合并为客户资金挪用记录；其破产期间盗币另有重叠风险说明。金额为近似值或已标注的下限，来源及说明见下方档案。</p>
-    <div class="archive-note reveal" id="btc-methodology"><b>BTC 价格口径：</b>统一采用 Coinbase BTC/USD 的 UTC 日线，以事件日前一日收盘价为基准，展示当日、7 天后和 30 天后的收盘涨跌。“最深下探”取事件日至 30 天后（含首尾）最低成交价相对基准的跌幅，不是滚动高点到低点的最大回撤。上涨显示正值，未跌破基准显示 0%。只纳入已收盘日线；未来窗口显示“未到期”，缺失行情显示“数据缺失”。<p>事件日采用榜中所列日期作为统计锚点，并非精确公告时刻；跨日事件 2025-10-10/11 取 10 月 10 日，币安取 2026-10-29（均为 UTC）。这些是同期市场表现，不能据此认定全部涨跌由单一事件造成。</p><p>行情快照截至 <time id="btc-snapshot-date" datetime="2026-12-03">2026-12-03</time>，完整日线截至 <time id="btc-snapshot-last-day" datetime="2026-12-02">2026-12-02</time>，非实时更新。<a href="https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles" target="_blank" rel="noopener noreferrer">行情来源与字段说明 ↗</a> · <a href="data/btc-event-history.json" target="_blank" rel="noopener noreferrer">原始日线与计算快照 ↗</a></p></div>
+    <div class="archive-note reveal" id="btc-methodology"><b>BTC 价格口径：</b>统一采用 Coinbase BTC/USD 的 UTC 日线，以事件日前一日收盘价为基准，展示当日、7 天后和 30 天后的收盘涨跌。“最深下探”取事件日至 30 天后（含首尾）最低成交价相对基准的跌幅，不是滚动高点到低点的最大回撤。上涨显示正值，未跌破基准显示 0%。只纳入已收盘日线；未来窗口显示“未到期”，缺失行情显示“数据缺失”。<p>事件日采用榜中所列日期作为统计锚点，并非精确公告时刻；跨日事件 2025-10-10/11 取 10 月 10 日，币安取 2026-10-29（均为 UTC）。这些是同期市场表现，不能据此认定全部涨跌由单一事件造成。</p><p>行情快照截至 <time id="btc-snapshot-date" datetime="2026-12-05">2026-12-05</time>，完整日线截至 <time id="btc-snapshot-last-day" datetime="2026-12-04">2026-12-04</time>，非实时更新。<a href="https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles" target="_blank" rel="noopener noreferrer">行情来源与字段说明 ↗</a> · <a href="data/btc-event-history.json" target="_blank" rel="noopener noreferrer">原始日线与计算快照 ↗</a></p></div>
     <div class="board reveal" id="board"></div>
     <div class="rank-actions"><button class="archive-button" id="rank-more" type="button" aria-expanded="false" aria-controls="board"></button></div>
     <div class="archive-note reveal" style="margin-top:28px"><b>档案覆盖全部已核实记录：</b>Bitget 交易异常、Coinbase 补救预算、Bithumb 误记账，以及仅披露原币种或损失比例的事件照常入档。它们不直接参与美元金额排序，可在下方按类型、地区或名称筛选。</div>
@@ -323,7 +323,7 @@ footer .note{font-family:var(--serif);font-size:13.5px;color:var(--dim)}
     <div class="incidents" id="incidents"></div>
     <p id="archive-empty" hidden>没有匹配事件，请调整关键词或清除筛选。</p>
     <noscript><p class="archive-note">请启用 JavaScript 查看筛选档案，或直接打开上方完整事件数据与来源。</p></noscript>
-    <p class="archive-updated">最近核实：<time datetime="2026-12-03">2026-12-03</time> · 金额币种与统计范围逐条标注；事件日按来源设定，价格统一采用 Coinbase BTC/USD 的 UTC 日线。</p>
+    <p class="archive-updated">最近核实：<time datetime="2026-12-05">2026-12-05</time> · 金额币种与统计范围逐条标注；事件日按来源设定，价格统一采用 Coinbase BTC/USD 的 UTC 日线。</p>
   </section>
 </div>
 
