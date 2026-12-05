@@ -22,10 +22,12 @@ ARCHIVE_PATH = ROOT / 'data/exchange-incidents.json'
 def fetch_event(event_date, as_of):
     day = dt.date.fromisoformat(event_date)
     baseline_day = day - dt.timedelta(days=1)
+    observed_at = dt.datetime.now(dt.timezone.utc)
+    include_intraday = as_of == observed_at.date() and day <= as_of <= day + dt.timedelta(days=30)
     # UTC daily candles are final only once the next UTC day has begun.
     end = min(day + dt.timedelta(days=31), as_of)
     params = {'granularity': 86400, 'start': baseline_day.isoformat() + 'T00:00:00Z',
-              'end': end.isoformat() + 'T00:00:00Z'}
+              'end': observed_at.isoformat() if include_intraday else end.isoformat() + 'T00:00:00Z'}
     url = API + '?' + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={'User-Agent': '20251011-research/1.0'})
     with urllib.request.urlopen(req, timeout=30) as response:
@@ -33,17 +35,22 @@ def fetch_event(event_date, as_of):
     if not isinstance(raw, list):
         raise ValueError(f'{event_date}: unexpected response')
     candles = []
+    intraday = None
     for row in raw:
         stamp = dt.datetime.fromtimestamp(row[0], dt.timezone.utc)
         candle_day = stamp.date()
-        if baseline_day <= candle_day <= day + dt.timedelta(days=30) and candle_day < as_of:
+        if baseline_day <= candle_day <= day + dt.timedelta(days=30) and (candle_day < as_of or (include_intraday and candle_day == as_of)):
             if stamp.hour or stamp.minute or stamp.second or len(row) != 6:
                 raise ValueError(f'{event_date}: invalid candle schema')
             _, low, high, opening, close, volume = row
             if not (0 < low <= min(opening, close) <= max(opening, close) <= high):
                 raise ValueError(f'{event_date}: invalid OHLC values')
-            candles.append({'date': candle_day.isoformat(), 'low': low, 'high': high,
-                            'open': opening, 'close': close, 'volume': volume})
+            candle = {'date': candle_day.isoformat(), 'low': low, 'high': high,
+                      'open': opening, 'close': close, 'volume': volume}
+            if candle_day == as_of:
+                intraday = candle
+            else:
+                candles.append(candle)
     candles.sort(key=lambda row: row['date'])
     by_date = {row['date']: row for row in candles}
     baseline = by_date.get(baseline_day.isoformat())
@@ -64,24 +71,29 @@ def fetch_event(event_date, as_of):
     expected_days = (window_end - day).days + 1
     window = [row for row in candles if day.isoformat() <= row['date'] <= window_end.isoformat()]
     complete_window = len(window) == expected_days
+    if intraday and complete_window:
+        window.append(intraday)
+        window_end = as_of
     lowest = min(window, key=lambda row: row['low']) if window and complete_window else None
     return event_date, {
         'eventDate': event_date, 'baselineDate': baseline_day.isoformat(), 'baselineClose': base,
         'changes': changes, 'windowEnd': window_end.isoformat(),
         'windowComplete': day + dt.timedelta(days=30) < as_of,
-        'lowStatus': 'pending' if day >= as_of else ('complete' if lowest else 'missing'),
+        'lowStatus': 'complete' if lowest else ('pending' if day >= as_of else 'missing'),
         'lowDate': lowest['date'] if lowest else None,
         'low': lowest['low'] if lowest else None,
         # Zero means the price never fell below the baseline, not missing data.
         'dipPct': min(0, (lowest['low'] / base - 1) * 100) if lowest else None,
         'sourceUrl': url, 'candles': candles,
+        'intradayCandle': intraday,
+        'lowAsOf': observed_at.isoformat(timespec='seconds') if intraday and complete_window else None,
     }
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--as-of', default=dt.datetime.now(dt.timezone.utc).date().isoformat(),
-                        help='UTC date; exclude this day and all later candles')
+                        help='UTC date; closing returns exclude this day; current-day lows include an intraday snapshot')
     args = parser.parse_args()
     as_of = dt.date.fromisoformat(args.as_of)
     archive = json.loads(ARCHIVE_PATH.read_text()) if ARCHIVE_PATH.exists() else None
@@ -90,7 +102,10 @@ def main():
         dates.update(event['btcDate'] for event in archive['events'] if event.get('btcDate'))
     cache_path = ROOT / 'data/btc-event-history.json'
     cached = json.loads(cache_path.read_text()) if cache_path.exists() else {}
-    records = dict(cached.get('events', {})) if cached.get('asOf') == as_of.isoformat() else {}
+    records = {}
+    if cached.get('asOf', '9999-12-31') <= as_of.isoformat():
+        records = {date: record for date, record in cached.get('events', {}).items()
+                   if record.get('windowComplete') or record.get('status') == 'unavailable'}
     pending_dates = sorted(dates - records.keys())
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         records.update(dict(pool.map(lambda date: fetch_event(date, as_of), pending_dates)))

@@ -23533,13 +23533,13 @@
           "pct": null
         }
       },
-      "windowEnd": "2026-12-04",
+      "windowEnd": "2026-12-05",
       "windowComplete": false,
       "lowStatus": "complete",
       "lowDate": "2026-12-04",
       "low": 41679,
       "dipPct": -29.185499873506092,
-      "sourceUrl": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start=2026-12-02T00%3A00%3A00Z&end=2026-12-05T00%3A00%3A00Z",
+      "sourceUrl": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start=2026-12-02T00%3A00%3A00Z&end=2026-12-05T12%3A43%3A52.023930%2B00%3A00",
       "candles": [
         {
           "date": "2026-12-02",
@@ -23565,7 +23565,16 @@
           "close": 45442.63,
           "volume": 68675.0733401
         }
-      ]
+      ],
+      "intradayCandle": {
+        "date": "2026-12-05",
+        "low": 41715.85,
+        "high": 45871.34,
+        "open": 45429.12,
+        "close": 42472.68,
+        "volume": 34882.57128239
+      },
+      "lowAsOf": "2026-12-05T12:43:52+00:00"
     }
   }
 }
